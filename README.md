@@ -83,6 +83,7 @@ Decided to add different variants of ways to solve problems, since there are goi
 | 1128 | [Link](https://github.com/tsistoza/CSharpLeetCodes/blob/main/Entry/Problems/NumEquivalentDomino.cs) |
 | 1137 | [Link](https://github.com/tsistoza/CSharpLeetCodes/blob/main/Entry/Problems/TribonacciNumber.cs) |
 | 1170 | [Link](https://github.com/tsistoza/CSharpLeetCodes/blob/main/Entry/Problems/FrequencySmallChar.cs) |
+| 1201 | [Link](https://github.com/tsistoza/CSharpLeetCodes/blob/main/Entry/Problems/UglyNumberIII.cs) |
 | 1266 | [Link](https://github.com/tsistoza/CSharpLeetCodes/blob/main/Entry/Problems/VisitAllPoints.cs) |
 | 1267 | [Link](https://github.com/tsistoza/CSharpLeetCodes/blob/main/Entry/Problems/CountServers.cs) |
 | 1295 | [Link](https://github.com/tsistoza/CSharpLeetCodes/blob/main/Entry/Problems/CountNumEvenDigits.cs) |
