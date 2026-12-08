@@ -142,6 +142,7 @@ Decided to add different variants of ways to solve problems, since there are goi
 | 2179 | [Link](https://github.com/tsistoza/CSharpLeetCodes/blob/main/Entry/Problems/CountTripletsArray.cs) |
 | 2182 | [Link](https://github.com/tsistoza/CSharpLeetCodes/blob/main/Entry/Problems/ConstructStr.cs) |
 | 2211 | [Link](https://github.com/tsistoza/CSharpLeetCodes/blob/main/Entry/Problems/CountCollisions.cs) |
+| 2256 | [Link](https://github.com/tsistoza/CSharpLeetCodes/blob/main/Entry/Problems/MinAvgDifference.cs) |
 | 2270 | [Link](https://github.com/tsistoza/CSharpLeetCodes/blob/main/Entry/Problems/NumSplitArr.cs) |
 | 2275 | [Link](https://github.com/tsistoza/CSharpLeetCodes/blob/main/CSharpDynProg/LargestComb/LargestComb.cs) |
 | 2290 | [Link](https://github.com/tsistoza/CSharpLeetCodes/blob/main/Entry/Problems/MinimumObstacle.cs) |
