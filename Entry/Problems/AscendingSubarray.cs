@@ -6,27 +6,34 @@ namespace _1800
 {
     public static class Globals
     {
-        public static int[] nums = { 10, 20, 30, 5, 10, 50 };
+        public static int[] nums = { 12, 17, 15, 13, 10, 11, 12 };
     }
     public class Program
     {
         public int MaxAscendingSum(int[] nums)
         {
-            int sum = 0;
-            for (int i = 0; i<nums.Length; i++)
+            int n = nums.Length;
+            int sum = 0, tempSum = 0;
+            int start = 0, end = start + 1;
+            while (start < n)
             {
-                int temp = nums[i];
-                int currSum = 0;
-                currSum += temp;
-                for (int j = i + 1; j<nums.Length; j++)
+                tempSum = nums[start];
+                while (end < n)
                 {
-                    if (temp >= nums[j]) break;
-                    currSum += nums[j];
-                    temp = nums[j];
+                    if (nums[end - 1] >= nums[end])
+                    {
+                        sum = Math.Max(sum, tempSum);
+                        tempSum = nums[end];
+                        start = end;
+                    }
+                    else tempSum += nums[end];
+                    end++;
                 }
-                sum = (currSum < sum) ? sum : currSum;
+
+                if (end == n) break;
             }
-            return sum;
+
+            return Math.Max(sum, tempSum);
         }
     }
 }
