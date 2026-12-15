@@ -131,6 +131,7 @@ Decided to add different variants of ways to solve problems, since there are goi
 | 2064 | [Link](https://github.com/tsistoza/CSharpLeetCodes/blob/main/Entry/Problems/MinimizedMaximum.cs) |
 | 2070 | [Link](https://github.com/tsistoza/CSharpLeetCodes/blob/main/CSharpDynProg/MaximumBeauty/MaximumBeauty.cs) |
 | 2071 | [Link](https://github.com/tsistoza/CSharpLeetCodes/blob/main/Entry/Problems/MaxNumTasks.cs) |
+| 2088 | [Link](https://github.com/tsistoza/CSharpLeetCodes/blob/main/Entry/Problems/CountFertilePyramids.cs) |
 | 2094 | [Link](https://github.com/tsistoza/CSharpLeetCodes/blob/main/Entry/Problems/ThreeDigitEvenNum.cs) |
 | 2097 | [Link](https://github.com/tsistoza/CSharpLeetCodes/blob/main/Entry/Problems/ValidArrangement.cs) |
 | 2099 | [Link](https://github.com/tsistoza/CSharpLeetCodes/blob/main/Entry/Problems/FindSubseqKSum.cs) |
