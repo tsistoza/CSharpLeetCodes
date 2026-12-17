@@ -6,52 +6,63 @@ namespace _1626
 {
     public static class Globals
     {
-        public static int[] scores = { 1, 2, 3, 5 };
-        public static int[] ages = { 8, 9, 10, 1 };
+        public static int[] scores = { 99, 1 };
+        public static int[] ages = { 1, 4 };
+    }
+    public class Compare : IComparer<(int, int)>
+    {
+        int IComparer<(int, int)>.Compare((int, int) x, (int, int) y)
+        {
+            if (x.Item2 < y.Item2) return -1;
+            if (x.Item2 > y.Item2) return 1;
+            if (x.Item1 < y.Item1) return -1;
+            if (x.Item1 > y.Item1) return 1;
+            return 0;
+        }
     }
     public class Program
     {
+        private void PrettyPrint((int, int)[] sorted)
+        {
+            Console.Write("{");
+            for (int i=0; i<sorted.Length; i++)
+                Console.Write($"({sorted[i].Item1}, {sorted[i].Item2}), ");
+            Console.WriteLine("}\n");
+        }
+
         public int BestTeamScore(int[] scores, int[] ages)
         {
-            PriorityQueue<int, int> queue = new PriorityQueue<int, int>();
-            for (int i=0; i<scores.Length; i++)
-                queue.Enqueue(i, ages[i]);
-            List<List<int>> dp = new List<List<int>>();
-            dp = Enumerable.Repeat(new List<int>() { 0, 0, 0, 0 }, scores.Length).ToList();
+            int n = scores.Length;
+            (int, int)[] arr = new (int, int)[n];
+            for (int i=0; i<n; i++) arr[i] = (scores[i], ages[i]);
+            Array.Sort(arr, new Compare()); // Sorted By Age Ascending, if equal Sorted By score descending
+            PrettyPrint(arr);
 
-            int prevIndex = queue.Dequeue();
-            dp[0][0] = scores[prevIndex]; // PICK
-            dp[0][1] = 0; // NOPICK
-            dp[0][2] = scores[prevIndex]; // Youngest Player max score
-            dp[0][3] = ages[prevIndex]; // Youngest Age
-
-            int index = 1;
-            while (queue.Count > 0)
+            int max = 0;
+            int[] dp = new int[n];
+            dp[0] = arr[0].Item1;
+            max = dp[0];
+            for (int i=1; i<n; i++)
             {
-                int currIndex = queue.Dequeue();
-                if (dp[index - 1][3] < ages[currIndex] && dp[index - 1][2] > scores[currIndex]) // Check if conflict (younger player scores more)
+                int currScore = arr[i].Item1, currAge = arr[i].Item2;
+                for (int j=0; j<i; j++)
                 {
-                    //Console.WriteLine("Conflict");
-                    dp[index][0] = scores[currIndex];
-                    dp[index][1] = Math.Max(dp[index - 1][0], dp[index - 1][1]);
-                    dp[index][2] = scores[currIndex];
-                    dp[index][3] = ages[currIndex];
-                } else
-                {
-                    dp[index][0] = Math.Max(dp[index - 1][0], dp[index - 1][1]) + scores[currIndex];
-                    dp[index][1] = dp[index][0];
-                    if (scores[currIndex] > dp[index - 1][2] && ages[currIndex] == dp[index - 1][3]) // Update youngest score, and age
+                    if (arr[j].Item1 > currScore)
                     {
-                        dp[index][2] = scores[currIndex];
-                        dp[index][3] = ages[currIndex];
+                        dp[i] = Math.Max(currScore, dp[i]);
+                        max = Math.Max(max, dp[i]);
+                        continue;
                     }
-                }
 
-                //Console.WriteLine($"dp[{index}][0] = {dp[index][0]}, dp[{index}][1] = {dp[index][1]}, dp[{index}][2] = {dp[index][2]}");
-                index++;
+                    Console.WriteLine($"dp[{i}] = {dp[i]}, dp[{j}] = {dp[j]},  currScore = {currScore}, currAge = {currAge}");
+                    dp[i] = Math.Max(dp[i], dp[j] + currScore);
+                    Console.WriteLine($"dp[{i}] = {dp[i]}");
+                }
+                
+                max = Math.Max(max, dp[i]);
             }
 
-            return Math.Max(dp[scores.Length - 1][0], dp[scores.Length - 1][1]);
+            return max;
         }
     }
 }
