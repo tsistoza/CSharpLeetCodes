@@ -1,6 +1,6 @@
-﻿using System;
+﻿// LeetCode 401
+using System;
 using System.Collections.Generic;
-using System.Text;
 
 namespace _401
 {
@@ -34,9 +34,10 @@ namespace _401
             List<string> result = new List<string>();
             for (int hour=0; hour<12; hour++)
             {
+                int numBits = CountSetBits(hour);
+                if (numBits > turnedOn) break;
                 for (int minute=0; minute<60; minute++)
                 {
-                    int numBits = CountSetBits(hour);
                     numBits += CountSetBits(minute);
                     string time = hour + ":";
                     time += (minute < 10) ? "0" + minute : minute;
