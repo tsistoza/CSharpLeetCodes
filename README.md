@@ -227,6 +227,7 @@ Decided to add different variants of ways to solve problems, since there are goi
 | 3484 | [Link](https://github.com/tsistoza/CSharpLeetCodes/blob/main/Entry/Problems/DesignSpreadsheet.cs) |
 | 3488 | [Link](https://github.com/tsistoza/CSharpLeetCodes/blob/main/Entry/Problems/EqualElementQueries.cs) |
 | 3517 | [Link](https://github.com/tsistoza/CSharpLeetCodes/blob/main/Entry/Problems/PalindromicRearrangementI.cs) |
+| 3530 | [Link](https://github.com/tsistoza/CSharpLeetCodes/blob/main/Entry/Problems/MaxProfitDAG.cs) |
 | 3531 | [Link](https://github.com/tsistoza/CSharpLeetCodes/blob/main/Entry/Problems/CoveredBuildings.cs) |
 | 3541 | [Link](https://github.com/tsistoza/CSharpLeetCodes/blob/main/Entry/Problems/FindVowelConsonant.cs) |
 | 3546 | [Link](https://github.com/tsistoza/CSharpLeetCodes/blob/main/Entry/Problems/GridPartitionI.cs) |
