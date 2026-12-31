@@ -1,51 +1,47 @@
 ﻿// Leetcode 3011
 using System;
 using System.Collections.Generic;
+using System.Numerics;
 
 namespace _3011
 {
     public static class Globals
     {
-        public static List<int> nums = new List<int>() { 8, 4, 2, 30, 15 };
-    }
-    public class BitComparer : IComparer<int>
-    {
-        public int Compare(int x, int y)
-        {
-            if (x < y && this.sameSetBits(x, y)) return -1;
-            if (x > y && this.sameSetBits(x, y)) return 1;
-            return 0;
-        }
-        public bool sameSetBits(int num1, int num2)
-        {
-            int i = num1;
-            i = i - ((i >> 1) & 0x55555555);
-            i = (i & 0x33333333) + ((i >> 2) & 0x33333333);
-            i = (((i + (i >> 4)) & 0x0F0F0F0F) * 0x01010101) >> 24;
-            int j = num2;
-            j = j - ((j >> 1) & 0x55555555);
-            j = (j & 0x33333333) + ((j >> 2) & 0x33333333);
-            j = (((j + (j >> 4)) & 0x0F0F0F0F) * 0x01010101) >> 24;
-            return i == j;
-        }
+        public static int[] nums = { 75, 34, 30 };
     }
     public class Program
     {
-        public bool CanSortArray(List<int> nums)
-        {
-            BitComparer bc = new BitComparer();
-            if (isSorted(nums)) return true;
-            nums.Sort(bc);
-            if (isSorted(nums)) return true;
-            return false;
-        }
 
-        public bool isSorted(List<int> nums)
+        public bool isSorted(int[] nums)
         {
-            for (int i = 1; i < nums.Count; i++)
+            for (int i = 1; i < nums.Length; i++)
             {
                 if (nums[i - 1] > nums[i]) return false;
             }
+            return true;
+        }
+
+        public bool CanSortArrayI(int[] nums)
+        {
+            if (isSorted(nums)) return true;
+            int minCurrSegment = int.MaxValue, maxLastSegment = 0, maxCurrSegment = 0;
+            int prevSegBitCount = BitOperations.PopCount((uint)nums[0]);
+            for (int i=0; i<nums.Length; i++)
+            {
+                int currSegBitCount = BitOperations.PopCount((uint)nums[i]);
+                if (currSegBitCount != prevSegBitCount)
+                {
+                    Console.WriteLine($"prevSegBC={prevSegBitCount}, currBC = {currSegBitCount}, maxLastSegment = {maxLastSegment}, minCurrSeg = {minCurrSegment}, maxCurrSeg = {maxCurrSegment}");
+                    maxLastSegment = maxCurrSegment;
+                    prevSegBitCount = currSegBitCount;
+                    maxCurrSegment = 0;
+                    minCurrSegment = int.MaxValue;
+                }
+                maxCurrSegment = Math.Max(maxCurrSegment, nums[i]);
+                minCurrSegment = Math.Min(minCurrSegment, nums[i]);
+                if (maxLastSegment > minCurrSegment) return false;
+            }
+
             return true;
         }
     }
