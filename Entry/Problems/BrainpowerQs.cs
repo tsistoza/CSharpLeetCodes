@@ -6,26 +6,25 @@ namespace _2140
 {
     public static class Globals
     {
-        public static int[,] questions = { { 1, 1 }, { 2, 2 }, { 3, 3 }, { 4, 4 }, { 5, 5 } };
+        public static int[,] questions = new int[4, 2] { { 3, 2 }, { 4, 3 }, { 4, 4 }, { 2, 5 } };
     }
 
     public class Program
     {
-        public long MostPoints(int[,] questions)
+        public long MostPointsI(int[,] questions)
         {
+            int n = questions.GetLength(0);
             long max = long.MinValue;
-            long[] dp = new long[questions.Length];
-            for (int i=questions.GetLength(0)-1; i>=0; i--)
-            {
-                if (i + questions[i, 1] + 1 >= questions.GetLength(0))
-                {
-                    dp[i] = questions[i, 0];
-                    max = Math.Max(max, dp[i]);
-                    continue;
-                }
+            long[] dp = new long[n];
 
-                dp[i] = questions[i, 0] + Math.Max(dp[i + questions[i, 1] + 1], dp[questions[i, 1] + 2]);
-                max = Math.Max(max, dp[i]);
+            for (int i=n-1; i>=0; i--)
+            {
+                int score = questions[i,0], brainpower = questions[i,1];
+                int index = i + brainpower + 1;
+                if (index >= n) dp[i] = (i+1 >= n) ? score : Math.Max(score, dp[i+1]);
+                else dp[i] = Math.Max(score + dp[index], dp[i + 1]);
+                max = Math.Max(dp[i], max);
+                Console.WriteLine($"Max = {max}, dp[{i}] = {dp[i]} --> score = {score} & brainpower = {brainpower}, index = {index}, otherwise = {index+1}");
             }
 
             return max;
